@@ -31,7 +31,8 @@ class Post {
         this.element.classList.add('post');
         let titleElement = document.createElement('a');
         titleElement.innerHTML = this.title;
-        titleElement.addEventListener('click',()=>this.handleClick());
+        titleElement.href = `./post_main.html?pid=${this.post_id}`;
+        this.titleElement = titleElement;
         this.element.appendChild(titleElement);
         let dateElement = document.createElement('p');
         dateElement.innerHTML = this.date.toLocaleString();
@@ -52,18 +53,9 @@ class Post {
     }
     generateContainer(){
         let newContainer = document.createElement('div');
-        let leftPad = document.createElement('div');
-        let rightPad = document.createElement('div');
-        leftPad.classList.add('leftPad');
-        rightPad.classList.add('rightPad');
-        newContainer.appendChild(leftPad);
         newContainer.appendChild(this.element);
-        newContainer.appendChild(rightPad);
         newContainer.classList.add('postContainer');
         return newContainer;
-    }
-    handleClick(){
-        window.location.href=`./post_main.html?pid=${this.post_id}`;
     }
 }
 
@@ -71,28 +63,53 @@ class PostBox{
     constructor(allPosts){
         this.posts = allPosts;
         this.element = document.getElementById('post-box');
-        this.generateTimeline();
+        this.tree = this.element.querySelector('.tree');
+        this.path = this.tree.querySelector('path');
+        this.observer = new ResizeObserver(() => this.drawTree());
+        this.observer.observe(this.element);
+        this.posts.forEach(post => {
+            this.element.appendChild(post.container);
+            this.observer.observe(post.titleElement);
+            this.observer.observe(post.container);
+        });
         this.activePosts = this.posts;
         this.updateActivePosts();
     }
-    generateTimeline(){
-        this.posts.forEach((post)=>{
-            this.element.appendChild(post.container);
-        })
-        this.centerLine = document.createElement('div');
-        this.centerLine.classList.add('center-line');
-        this.element.appendChild(this.centerLine);
-    }
     updateActivePosts(){
-        this.posts.forEach((post)=>post.container.classList.add('hidden'));
-        this.activePosts.forEach((post)=>post.container.classList.remove('hidden'));
-        let nPosts = this.activePosts.length;
-        for (let i = 0; i<nPosts;i++){
-            let element = this.activePosts[i].container;
-            let left = i%2==0;
-            element.classList.add(left? 'leftPost':'rightPost');
+        this.posts.forEach(post => post.container.classList.add('hidden'));
+        this.activePosts.forEach((post, i) => {
+            const classes = post.container.classList;
+            classes.remove('hidden');
+            classes.toggle('leftPost', i % 2 === 0);
+            classes.toggle('rightPost', i % 2 !== 0);
+        });
+        this.drawTree();
+    }
+    drawTree(){
+        // The SVG origin sits on the stem, including in the single-column layout.
+        const origin = this.tree.getBoundingClientRect();
+        const branches = [];
+        const text = document.createRange();
+        let first, last;
+        for (const post of this.activePosts){
+            const title = post.titleElement.getBoundingClientRect();
+            const left = title.right <= origin.left;
+            const near = (left ? title.right : title.left) - origin.left;
+            // A wrapped link fills its column, but the text may be narrower.
+            text.selectNodeContents(post.titleElement);
+            const width = text.getBoundingClientRect().width;
+            const far = near + (left ? -width : width);
+            const y = title.bottom - origin.top;
+            const rise = Math.min(74, Math.abs(near) * .85);
+            const joint = y + rise;
+            first ??= joint;
+            last = joint;
+
+            // Leave the stem vertically and meet the underline horizontally.
+            branches.push(`M 0 ${joint} C 0 ${y + rise * .28}, ${near * .48} ${y}, ${near} ${y} H ${far}`);
         }
-        this.centerLine.style.height = `calc(${6*(nPosts-1)}em + 3px)`;
+        if (branches.length) branches.push(`M 0 ${first} V ${last + 30}`);
+        this.path.setAttribute('d', branches.join(' '));
     }
 }
 async function get_all_posts() {

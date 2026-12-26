@@ -12,59 +12,6 @@ body{
     background-color: #2b2b2b;
     /*background-color: #4adaaf;*/
 }
-nav ul{
-    z-index: 100;
-    position: fixed;
-    margin: 0px;
-    padding: 0px;
-    background-color: #1b1b1b;
-    list-style-type: none;
-    height: 70px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 300px 1fr 300px;
-    justify-items: center;
-    font-size: 2rem;
-}
-nav ul li{
-    display: flex;
-    height: 100%;
-    align-items: center;
-}
-#nav_section_1{
-    margin-left: 100px;
-    display: flex;
-    width: 300px;
-    justify-content: space-around;
-}
-#nav_section_1 li a:hover{
-    border: dashed 2px white;
-    border-radius: 10px;
-}
-#nav_section_2{
-    display: flex;
-    grid-column: 3;
-    width: 300px;
-    justify-content: space-around;
-}
-
-.icon{
-    height: 30px;
-    width: 30px;
-    border-radius: 5px;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-#linkedin{
-    background-image:url("./assets/linkedin_icon.png");
-}
-#github{
-    background-image:url("./assets/github_icon.png");
-}
-#email{
-    background-image:url("./assets/gmail_icon.png");
-}
 a{
     display: flex;
     text-decoration: none;
@@ -158,20 +105,6 @@ a{
     right: 0;
 }
 @media (max-width: 1200px){
-    nav ul{
-        grid-template-columns: 1fr 100px 1fr;
-        justify-self: start;
-        height: 110px;
-    }
-    #nav_section_1{
-        margin-left: 0px;
-        width: 300px;
-        grid-column: span 3;
-    }
-    #nav_section_2{
-        width: 300px;
-        grid-column: 2;
-    }
     #headshot{
         top: 130px;
     }

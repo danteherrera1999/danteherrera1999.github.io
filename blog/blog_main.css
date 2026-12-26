@@ -13,59 +13,6 @@ body{
     /*background-color: #4adaaf;*/
 
 }
-nav ul{
-    z-index: 100;
-    position: fixed;
-    margin: 0px;
-    padding: 0px;
-    background-color: #1b1b1b;
-    list-style-type: none;
-    height: 70px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 300px 1fr 300px;
-    justify-items: center;
-    font-size: 2rem;
-}
-nav ul li{
-    display: flex;
-    height: 100%;
-    align-items: center;
-}
-#nav_section_1{
-    margin-left: 100px;
-    display: flex;
-    width: 300px;
-    justify-content: space-around;
-}
-#nav_section_1 li a:hover{
-    border: dashed 2px white;
-    border-radius: 10px;
-}
-#nav_section_2{
-    display: flex;
-    grid-column: 3;
-    width: 300px;
-    justify-content: space-around;
-}
-
-.icon{
-    height: 30px;
-    width: 30px;
-    border-radius: 5px;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-#linkedin{
-    background-image:url("../assets/linkedin_icon.png");
-}
-#github{
-    background-image:url("../assets/github_icon.png");
-}
-#email{
-    background-image:url("../assets/gmail_icon.png");
-}
 a{
     display: flex;
     text-decoration: none;
@@ -86,84 +33,98 @@ a{
 
 #post-box{
     width: 90%;
-    height: 100%;
-    position: absolute;
-    margin-top: 200px;
-    margin-left: 5%;
-}
-.center-line{
-    background-color: white;
-    width: 3px;
-    height: 100%;
-    position: absolute;
-    top:calc(6em - 2px);
-    left:calc(50% - 1.5px);
-    border-radius: 2px;
-}
-
-.postContainer{
-    height: 6em;
-    width: 50%;
-    margin: 0;
-    display: flex;
-    flex-direction: row;
+    margin: 0 auto;
     position: relative;
+    padding: 9rem 0 6rem;
+}
+.tree{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: white;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.postContainer{
+    width: 50%;
+    min-height: 6em;
+    display: flex;
 }
 .post{
-    width:70%;
-    height:100%;
+    width: 74%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: .75em;
+    overflow-wrap: anywhere;
 }
 .post a{
-    font-size: 2em;
-    text-decoration: underline;
-    cursor: pointer;
+    font-size: clamp(1.4rem, 1.85vw, 2rem);
+    line-height: 1.2;
+    text-wrap: balance;
+    max-width: 100%;
+    border: none;
+    margin: 0 0 .15em;
+    padding: 0;
 }
 .post a:hover{
     color: #8d8d8d;
 }
-.post a,p{
+.post p{
     margin: 0;
-    padding: 0;
     color: white;
 }
-.leftPad, .rightPad{
-    width: 30%;
-    height: 100%;
-    position: relative;
-}
-/* Set up left post styles */
-.leftPost > .post{
+.leftPost .post{
     align-items: flex-end;
+    text-align: right;
 }
-.leftPost > .leftPad{
-    display: none;
+.leftPost .tagBox{
+    justify-content: flex-end;
 }
-.rightPad{
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='100' y1='100' x2='0' y2='40' stroke='white' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-}
-
-/* Set up right post styles */
 .rightPost{
-    right:-50%;
-}
-.rightPost > .post{
-    align-items: flex-start;
-}
-.rightPost > .rightPad{
-    display: none;
-}
-.leftPad{
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='0' y1='100' x2='100' y2='40' stroke='white' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-}
-
-.hidden{
-    display: none;
+    margin-left: auto;
+    justify-content: flex-end;
 }
 .tagBox{
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+@media (max-width: 1200px){
+    .post{
+        width: 78%;
+    }
+}
+@media (max-width: 760px){
+    .tree{
+        left: 0;
+        stroke-width: 2;
+    }
+    .postContainer{
+        width: 100%;
+        justify-content: flex-end;
+        min-height: 7.5rem;
+    }
+    .post{
+        width: 87%;
+        padding-bottom: 2rem;
+    }
+    .leftPost .post{
+        align-items: flex-start;
+        text-align: left;
+    }
+    .leftPost .tagBox{
+        justify-content: flex-start;
+    }
+}
+.hidden{
+    display: none;
 }
 .tag{
     width: fit-content;
